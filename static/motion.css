@@ -1,0 +1,45 @@
+/* Twiggy Genie motion layer: CSS only, with a reduced-motion fallback. */
+@keyframes geniesque-rise{from{opacity:0;transform:translateY(15px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes gentle-drift{0%,100%{transform:rotate(-12deg) translate3d(0,0,0)}50%{transform:rotate(-9deg) translate3d(-5px,-9px,0)}}
+@keyframes card-float{0%,100%{transform:rotate(3deg) translateY(0)}50%{transform:rotate(1deg) translateY(-6px)}}
+@keyframes sparkle-pulse{0%,100%{box-shadow:0 7px 16px #087b5138;transform:scale(1)}50%{box-shadow:0 8px 25px #4bc18b70;transform:scale(1.045)}}
+@keyframes soft-glow{0%,100%{opacity:.62}50%{opacity:.9}}
+@keyframes platter-turn{0%,100%{transform:rotate(-8deg) translateY(0) scale(1)}50%{transform:rotate(5deg) translateY(-8px) scale(1.035)}}
+@keyframes halo-breathe{0%,100%{transform:scale(.92);opacity:.45}50%{transform:scale(1.08);opacity:.9}}
+@keyframes status-shimmer{from{background-position:180% 0}to{background-position:-180% 0}}
+@keyframes order-pulse{0%,100%{box-shadow:0 0 0 0 #087b5122}50%{box-shadow:0 0 0 7px #087b5100}}
+.auth-card{animation:geniesque-rise .62s cubic-bezier(.2,.75,.25,1) both}
+.story .brand,.hero-copy .eyebrow{animation:geniesque-rise .55s .04s both}
+.hero-copy h1{animation:geniesque-rise .65s .12s both}
+.hero-copy p{animation:geniesque-rise .65s .22s both}
+.story:before{animation:gentle-drift 11s ease-in-out infinite,soft-glow 7s ease-in-out infinite;transform-origin:54% 48%}
+.float-card{animation:geniesque-rise .65s .3s both,card-float 5s 1s ease-in-out infinite}
+.mark{animation:sparkle-pulse 3.8s 1s ease-in-out infinite}
+.btn,.chip,.iconbtn,.send,.settings-close{transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s ease,background-color .18s ease,border-color .18s ease}
+.btn:hover,.chip:hover,.iconbtn:hover{transform:translateY(-2px)}
+.btn:active,.chip:active,.iconbtn:active,.send:active{transform:translateY(1px) scale(.98)}
+.btn-primary:hover,.send:hover{box-shadow:0 10px 24px #087b5135}
+.auth-card .field{transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+.auth-card .field:focus{transform:translateY(-1px)}
+.chat-panel,.cart-panel{animation:geniesque-rise .5s cubic-bezier(.2,.75,.25,1) both}
+.cart-panel{animation-delay:.08s}
+.msg{animation:geniesque-rise .24s ease both}
+.cart-item{animation:geniesque-rise .25s ease both;transition:background-color .2s ease,padding .2s ease}
+.cart-item:hover{background:#fbfcf8;padding-left:7px;padding-right:7px}
+.count{transition:transform .18s ease,background-color .18s ease}
+.settings-card{animation:geniesque-rise .24s cubic-bezier(.2,.75,.25,1) both}
+.app-page{position:relative;isolation:isolate}
+.app-page::before{content:"";position:fixed;z-index:-1;inset:-20%;pointer-events:none;background:radial-gradient(ellipse at 7% 35%,#dcebdc88,transparent 34%),radial-gradient(ellipse at 91% 15%,#f2d9be66,transparent 28%),radial-gradient(ellipse at 77% 83%,#e5edcf66,transparent 31%);animation:soft-glow 12s ease-in-out infinite}
+.welcome{position:relative;overflow:hidden;isolation:isolate;min-height:148px}
+.welcome::before{content:"";position:absolute;z-index:-1;right:84px;top:-89px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#f0c98755 0 35%,#dceac755 36% 52%,transparent 53%);filter:blur(1px);animation:halo-breathe 7s ease-in-out infinite}
+.welcome::after{content:"";position:absolute;z-index:0;right:49px;top:12px;width:122px;height:122px;border-radius:50%;border:9px solid #fff;box-shadow:0 10px 25px #31553b22,0 0 0 1px #dfebdf;background:radial-gradient(circle at 37% 36%,#f6df9b 0 9%,transparent 10%),radial-gradient(circle at 65% 36%,#bd5941 0 8%,transparent 9%),radial-gradient(circle at 57% 65%,#739557 0 12%,transparent 13%),radial-gradient(circle at 36% 64%,#efad63 0 10%,transparent 11%),radial-gradient(circle,#eac77e 0 45%,#f4edd7 46% 100%);animation:platter-turn 8s ease-in-out infinite}
+.welcome-line,.welcome h1,.welcome p{position:relative;z-index:1;max-width:65%}
+.suggestions .chip{animation:geniesque-rise .35s both}.suggestions .chip:nth-child(2){animation-delay:.06s}.suggestions .chip:nth-child(3){animation-delay:.12s}
+.cart-panel{transition:transform .25s ease,box-shadow .25s ease}.cart-panel:hover{transform:translateY(-2px);box-shadow:0 16px 38px #1b332012}
+.count{animation:order-pulse 2.8s ease-in-out infinite}
+.status-card{position:relative;overflow:hidden}.status-card::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 28%,#ffffff80 48%,transparent 68%);background-size:220% 100%;animation:status-shimmer 3.5s linear infinite;pointer-events:none}
+.tool-trace{animation:geniesque-rise .2s ease both}
+.extra-card{animation:geniesque-rise .3s cubic-bezier(.2,.75,.25,1) both}.group-row{transition:background .2s ease,transform .2s ease}.group-row:hover{background:#f6faf5;transform:translateX(3px)}
+@media(max-width:900px){.welcome::after{right:15px;width:94px;height:94px}.welcome::before{right:30px}.welcome-line,.welcome h1,.welcome p{max-width:72%}}
+@media(max-width:520px){.welcome{min-height:140px}.welcome::after{right:12px;top:29px;width:62px;height:62px;border-width:5px}.welcome::before{right:-22px;top:-54px}.welcome-line,.welcome h1,.welcome p{max-width:76%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
