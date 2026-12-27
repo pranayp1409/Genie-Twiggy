@@ -79,6 +79,8 @@ def tool(name,a,u):
    reason=constraints(d,p)
    if reason: raise ValueError('Guardrail blocked item: '+reason)
    if not d['is_open']: raise ValueError('Restaurant is closed and cannot take orders')
+   # Serialize read/modify/write so simultaneous group adds cannot overwrite each other.
+   c.execute('BEGIN IMMEDIATE')
    items=cart(c,u); qty=max(1,min(20,int(a.get('quantity',1))))
    match=next((x for x in items if x['dish_id']==d['id']),None)
    if match: match['quantity']+=qty
@@ -131,7 +133,7 @@ def mcp_result(name,args,u):
 class Handler(BaseHTTPRequestHandler):
  def log_message(self,*args): pass
  def send(self,status,obj,ctype='application/json'):
-  b=obj.encode() if isinstance(obj,str) else json.dumps(obj,ensure_ascii=False).encode(); self.send_response(status); self.send_header('Content-Type',ctype); self.send_header('Content-Length',str(len(b))); self.send_header('Access-Control-Allow-Origin','*'); self.send_header('Access-Control-Allow-Headers','Authorization, Content-Type, Mcp-Session-Id'); self.send_header('Access-Control-Allow-Methods','GET, POST, OPTIONS'); self.end_headers(); self.wfile.write(b)
+  b=obj.encode() if isinstance(obj,str) else json.dumps(obj,ensure_ascii=False).encode(); self.send_response(status); self.send_header('Content-Type',ctype); self.send_header('Cache-Control','no-store'); self.send_header('Content-Length',str(len(b))); self.send_header('Access-Control-Allow-Origin','*'); self.send_header('Access-Control-Allow-Headers','Authorization, Content-Type, Mcp-Session-Id'); self.send_header('Access-Control-Allow-Methods','GET, POST, OPTIONS'); self.end_headers(); self.wfile.write(b)
  def body(self):
   try:return json.loads(self.rfile.read(int(self.headers.get('Content-Length','0'))))
   except:return {}

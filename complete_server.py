@@ -165,7 +165,16 @@ class Handler(core.Handler):
     if not core.constraints(d,p) and not core.constraints(d,hp):items.append({'dish_id':d['id'],'name':d['name'],'restaurant':d['restaurant'],'price':d['price'],'spice_level':d['spice_level'],'veg_type':d['veg_type']})
     if len(items)>=30:break
    host_cart=ORIGINAL_TOOL('view_cart',{},dict(owner))
-   c.close();return self.send(200,{'items':items,'cart':host_cart})
+   c.close();return self.send(200,{'items':items,'cart':host_cart,'is_owner':u['id']==g['owner_id']})
+  if path=='/api/groups/cart':
+   if not u:return self.send(401,{'error':'Please sign in to view this shared basket'})
+   share=parse_qs(urlparse(self.path).query).get('token',[''])[0]
+   c=core.connect();g=c.execute('select owner_id from group_sessions where token=? and active=1',(share,)).fetchone()
+   if not g:c.close();return self.send(404,{'error':'Group link invalid or closed'})
+   owner=c.execute('select * from users where id=?',(g['owner_id'],)).fetchone()
+   if not owner:c.close();return self.send(404,{'error':'Basket owner not found'})
+   host_cart=ORIGINAL_TOOL('view_cart',{},dict(owner));c.close()
+   return self.send(200,{'cart':host_cart,'is_owner':u['id']==g['owner_id'],'updated_at':time.time()})
   if path=='/api/orders/stream':
    if not u:return self.send(401,{'error':'Unauthorized'})
    self.send_response(200);self.send_header('Content-Type','text/event-stream; charset=utf-8');self.send_header('Cache-Control','no-cache, no-transform');self.send_header('Connection','close');self.send_header('X-Accel-Buffering','no');self.close_connection=True;self.end_headers();last=None;start=time.time()
