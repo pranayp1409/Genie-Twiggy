@@ -164,7 +164,8 @@ class Handler(core.Handler):
     d=dict(rr)
     if not core.constraints(d,p) and not core.constraints(d,hp):items.append({'dish_id':d['id'],'name':d['name'],'restaurant':d['restaurant'],'price':d['price'],'spice_level':d['spice_level'],'veg_type':d['veg_type']})
     if len(items)>=30:break
-   c.close();return self.send(200,{'items':items})
+   host_cart=ORIGINAL_TOOL('view_cart',{},dict(owner))
+   c.close();return self.send(200,{'items':items,'cart':host_cart})
   if path=='/api/orders/stream':
    if not u:return self.send(401,{'error':'Unauthorized'})
    self.send_response(200);self.send_header('Content-Type','text/event-stream; charset=utf-8');self.send_header('Cache-Control','no-cache, no-transform');self.send_header('Connection','close');self.send_header('X-Accel-Buffering','no');self.close_connection=True;self.end_headers();last=None;start=time.time()
@@ -201,7 +202,10 @@ class Handler(core.Handler):
    u=self.auth()
    if not u:return self.send(401,{'error':'Unauthorized'})
    gid=secrets.token_urlsafe(12);share=secrets.token_urlsafe(28);c=core.connect();c.execute('insert into group_sessions(id,owner_id,token,created,active) values(?,?,?,?,1)',(gid,u['id'],share,time.time()));c.execute('insert or ignore into group_members(group_id,user_id) values(?,?)',(gid,u['id']));c.commit();c.close()
-   return self.send(201,{'group_id':gid,'share_token':share,'share_url':'http://'+self.headers.get('Host','localhost:8000')+'/?group='+share})
+   host=self.headers.get('Host','localhost:8000')
+   forwarded=self.headers.get('X-Forwarded-Proto','').split(',')[0].strip().lower()
+   scheme=forwarded if forwarded in ('http','https') else ('https' if host.endswith('.onrender.com') else 'http')
+   return self.send(201,{'group_id':gid,'share_token':share,'share_url':scheme+'://'+host+'/?group='+share})
   if path=='/api/groups/add':
    u=self.auth();a=self.body()
    if not u:return self.send(401,{'error':'Unauthorized'})
