@@ -2,5 +2,4 @@ __pycache__/
 *.py[cod]
 twiggy.sqlite3*
 .env
-.streamlit/secrets.toml
 .venv/

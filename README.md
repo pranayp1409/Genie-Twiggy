@@ -12,25 +12,6 @@ python server.py
 
 Open <http://localhost:8000>. Create an account (email/password, city and diet), or log in. Data is seeded on first startup from `data/twiggy_genie_v1/restaurants.json` and `dishes.json`. The local DB is `twiggy.sqlite3` (override with `TWIGGY_DB`). Six seeded cities are Bengaluru, Mumbai, Delhi, Hyderabad, Chennai and Pune.
 
-## Streamlit front end
-
-`streamlit_app.py` is the Streamlit version of the Genie sign-in, preferences, streamed chat/tool trace, cart preview, placement and order status UI. The commerce and MCP API remains a separate service; Streamlit Community Cloud does not expose this repo's custom `/mcp` server as a second public service.
-
-For local use, start the API with `python server.py`, then in another terminal run:
-
-```powershell
-python -m pip install -r requirements.txt
-streamlit run streamlit_app.py
-```
-
-By default the Streamlit app calls `http://127.0.0.1:8000`. For Community Cloud, deploy the GitHub repo with `streamlit_app.py` as the entrypoint and set this in the app's Secrets:
-
-```toml
-TWIGGY_API_URL = "https://your-deployed-twiggy-api.example"
-```
-
-Deploy through [Streamlit Community Cloud](https://share.streamlit.io/) by selecting the repository, `main` branch and `streamlit_app.py`. The API must be deployed separately on a public HTTPS host, with CORS/auth configured for production. See Streamlit's [deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy) and [dependency guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies).
-
 ### Test token
 
 The eval token route makes a fresh isolated user and returns a bearer token:
